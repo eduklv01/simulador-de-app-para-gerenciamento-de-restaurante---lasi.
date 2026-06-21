@@ -1,0 +1,13 @@
+============ MENU =============
+
+1- Cadastrar Funcionário
+2- Listar funcionários
+3- Cadastrar prato
+4- Listar cardápio
+5- Sair
+
+Escolha uma opção: 1
+Nome: Kalio 
+Função: Cozinheiro Chefe
+
+Funcionario cadastrado com sucesso!
