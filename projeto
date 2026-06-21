@@ -1,0 +1,87 @@
+class Funcionario:
+    def __init__(self, nome, cargo):
+        self.nome = nome
+        self.cargo = cargo
+
+
+class Prato:
+    def __init__(self, nome, preco):
+        self.nome = nome
+        self.preco = preco
+
+
+class Restaurante:
+    def __init__(self, nome):
+        self.nome = nome
+        self.funcionarios = []
+        self.cardapio = []
+
+    def adicionar_funcionario(self, funcionario):
+        self.funcionarios.append(funcionario)
+
+    def adicionar_prato(self, prato):
+        self.cardapio.append(prato)
+
+    def listar_funcionarios(self):
+        if len(self.funcionarios) == 0:
+            print("Nenhum funcionário cadastrado.")
+        else:
+            print("\nFuncionários:")
+            for funcionario in self.funcionarios:
+                print(f"Nome: {funcionario.nome} | Cargo: {funcionario.cargo}")
+
+    def listar_cardapio(self):
+        if len(self.cardapio) == 0:
+            print("Nenhum prato cadastrado.")
+        else:
+            print("\nCardápio:")
+            for prato in self.cardapio:
+                print(f"{prato.nome} - R$ {prato.preco:.2f}")
+
+
+restaurante = Restaurante("Restaurante LASI")
+
+while True:
+    print("\n===== MENU =====")
+    print("1 - Cadastrar funcionário")
+    print("2 - Listar funcionários")
+    print("3 - Cadastrar prato")
+    print("4 - Listar cardápio")
+    print("5 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    try:
+        if opcao == "1":
+            nome = input("Nome do funcionário: ")
+            cargo = input("Cargo: ")
+
+            funcionario = Funcionario(nome, cargo)
+            restaurante.adicionar_funcionario(funcionario)
+
+            print("Funcionário cadastrado com sucesso!")
+
+        elif opcao == "2":
+            restaurante.listar_funcionarios()
+
+        elif opcao == "3":
+            nome = input("Nome do prato: ")
+            preco = float(input("Preço do prato: "))
+
+            prato = Prato(nome, preco)
+            restaurante.adicionar_prato(prato)
+
+            print("Prato cadastrado com sucesso!")
+
+        elif opcao == "4":
+            restaurante.listar_cardapio()
+
+        elif opcao == "5":
+            print("Encerrando sistema...")
+            break
+
+        else:
+            print("Opção inválida!")
+
+    except ValueError:
+        print("Digite um valor válido.")
